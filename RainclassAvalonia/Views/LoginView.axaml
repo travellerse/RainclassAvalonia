@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:RainclassAvalonia.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RainclassAvalonia.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+    
+    <Grid>
+        <!-- Background -->
+        <Border Background="#F5F7FA"/>
+        
+        <!-- Login Card -->
+        <Border Classes="card" 
+                Width="400" 
+                VerticalAlignment="Center" 
+                HorizontalAlignment="Center"
+                Padding="40">
+            <StackPanel Spacing="24">
+                <!-- Header -->
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <TextBlock Text="登录雨课堂" Classes="h1" HorizontalAlignment="Center"/>
+                    <TextBlock Text="请使用微信扫码登录" Classes="caption" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Region Selector -->
+                <ComboBox SelectedIndex="{Binding SelectedRegionIndex}" 
+                          HorizontalAlignment="Stretch">
+                    <ComboBoxItem>雨课堂 (www.yuketang.cn)</ComboBoxItem>
+                    <ComboBoxItem>荷塘雨课堂 (pro.yuketang.cn)</ComboBoxItem>
+                    <ComboBoxItem>长江雨课堂 (changjiang.yuketang.cn)</ComboBoxItem>
+                    <ComboBoxItem>黄河雨课堂 (huanghe.yuketang.cn)</ComboBoxItem>
+                </ComboBox>
+
+                <!-- QR Code Area -->
+                <Border Width="200" Height="200" 
+                        Background="#F0F0F0" 
+                        CornerRadius="4">
+                    <Panel>
+                        <!-- Placeholder / Loading -->
+                        <TextBlock Text="点击下方按钮获取二维码" 
+                                   IsVisible="{Binding QrCodeImage, Converter={x:Static ObjectConverters.IsNull}}"
+                                   VerticalAlignment="Center" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="#999999"/>
+                        
+                        <!-- QR Code Image -->
+                        <Image Source="{Binding QrCodeImage}" 
+                               IsVisible="{Binding QrCodeImage, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               Stretch="Uniform"/>
+                    </Panel>
+                </Border>
+
+                <!-- Status Message -->
+                <TextBlock Text="{Binding StatusMessage}" 
+                           HorizontalAlignment="Center"
+                           Foreground="{DynamicResource PrimaryColor}"
+                           TextWrapping="Wrap"/>
+
+                <!-- Action Button -->
+                <Button Command="{Binding GetQrCodeCommand}" 
+                        Classes="primary" 
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center">
+                    获取二维码
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
