@@ -3,10 +3,31 @@
         xmlns:vm="using:RainclassAvalonia.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:views="using:RainclassAvalonia.Views"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
         x:Class="RainclassAvalonia.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="RainclassAvalonia">
-        <views:MainView />
+        Title="RainClassroom Assistant"
+        Width="900" Height="600"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True">
+
+    <Design.DataContext>
+        <vm:MainViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="30, *">
+        <!-- Custom Title Bar Area -->
+        <Border Grid.Row="0" Background="Transparent" IsHitTestVisible="False">
+            <TextBlock Text="RainClassroom Assistant" 
+                       VerticalAlignment="Center" 
+                       Margin="12,0" 
+                       FontSize="12"
+                       Foreground="#666666"/>
+        </Border>
+
+        <!-- Main Content -->
+        <ContentControl Grid.Row="1" Content="{Binding CurrentView}" />
+    </Grid>
+
 </Window>

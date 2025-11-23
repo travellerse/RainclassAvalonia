@@ -1,0 +1,117 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:RainclassAvalonia.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RainclassAvalonia.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+    
+    <Grid ColumnDefinitions="250, *" Background="#F5F7FA">
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="White" BorderBrush="#E8E8E8" BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto, *, Auto" Margin="20">
+                <!-- User Info -->
+                <StackPanel Grid.Row="0" Spacing="10">
+                    <Border Width="60" Height="60" CornerRadius="30" Background="#E0E0E0" HorizontalAlignment="Center">
+                        <TextBlock Text="User" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="已登录" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBlock Text="在线" Classes="caption" HorizontalAlignment="Center" Foreground="#00A854"/>
+                </StackPanel>
+
+                <!-- Navigation (Placeholder) -->
+                <StackPanel Grid.Row="1" Margin="0,40" Spacing="10">
+                    <Button Classes="flat" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="📊"/>
+                            <TextBlock Text="仪表盘"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="flat" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="⚙️"/>
+                            <TextBlock Text="设置"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Logout -->
+                <Button Grid.Row="2" 
+                        Command="{Binding LogoutCommand}"
+                        Classes="flat" 
+                        HorizontalAlignment="Stretch" 
+                        Foreground="#F04134">
+                    退出登录
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Column="1" RowDefinitions="Auto, *, Auto" Margin="24">
+            <!-- Header -->
+            <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,20">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="仪表盘" Classes="h1"/>
+                    <TextBlock Text="监控正在进行的课程" Classes="caption"/>
+                </StackPanel>
+                
+                <Button Grid.Column="1" 
+                        Command="{Binding ToggleMonitoringCommand}"
+                        Classes="primary">
+                    <!-- Simple toggle text logic -->
+                    <Panel>
+                        <TextBlock Text="停止监控" IsVisible="{Binding IsMonitoring}"/>
+                        <TextBlock Text="开始监控" IsVisible="{Binding !IsMonitoring}"/>
+                    </Panel>
+                </Button>
+            </Grid>
+
+            <!-- Active Lessons Grid -->
+            <ScrollViewer Grid.Row="1">
+                <ItemsControl ItemsSource="{Binding ActiveLessons}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Classes="card" Width="280">
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="{Binding LessonName}" Classes="h2"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="教师:" Classes="caption"/>
+                                        <TextBlock Text="{Binding TeacherName}" Foreground="#333333"/>
+                                    </StackPanel>
+                                    <Border Background="#E6F7FF" CornerRadius="4" Padding="8,4" HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding Status}" Foreground="#1890FF" FontSize="12"/>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Logs Panel -->
+            <Border Grid.Row="2" Classes="card" Height="200" Margin="0,20,0,0">
+                <Grid RowDefinitions="Auto, *">
+                    <TextBlock Grid.Row="0" Text="运行日志" Classes="h2" Margin="0,0,0,10"/>
+                    <ScrollViewer Grid.Row="1">
+                        <ItemsControl ItemsSource="{Binding Logs}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="Auto, *" Margin="0,4">
+                                        <TextBlock Grid.Column="0" Text="{Binding Time}" Foreground="#999999" Margin="0,0,10,0" FontFamily="Consolas"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Message}" Foreground="{Binding Color}" TextWrapping="Wrap"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

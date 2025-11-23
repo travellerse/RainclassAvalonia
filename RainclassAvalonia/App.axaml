@@ -1,15 +1,16 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:RainclassAvalonia"
              x:Class="RainclassAvalonia.App"
-             RequestedThemeVariant="Default">
+             xmlns:local="using:RainclassAvalonia"
+             RequestedThemeVariant="Light">
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
     <Application.DataTemplates>
         <local:ViewLocator/>
     </Application.DataTemplates>
-
+  
     <Application.Styles>
         <FluentTheme />
+        <StyleInclude Source="/Styles/Styles.axaml"/>
     </Application.Styles>
 </Application>

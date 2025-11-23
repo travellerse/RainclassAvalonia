@@ -32,6 +32,7 @@ public class ViewLocator : IDataTemplate
 
     public bool Match(object? data)
     {
-        return data is ViewModelBase;
+        // 匹配所有 ViewModels 命名空间下的类型
+        return data is not null && data.GetType().FullName?.Contains("ViewModel") == true;
     }
 }
